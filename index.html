@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chandana G</title>
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --surface: #ffffff;
+      --surface-soft: #fff4e8;
+      --text: #1f1627;
+      --muted: #5d5068;
+      --border: rgba(31, 22, 39, 0.11);
+      --rose: #c81e6a;
+      --teal: #0f766e;
+      --amber: #d97706;
+      --indigo: #4338ca;
+      --shadow: 0 14px 36px -18px rgba(45, 22, 58, 0.22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #110d19;
+        --surface: #1b1526;
+        --surface-soft: #241c33;
+        --text: #f8f3fc;
+        --muted: #b7aac4;
+        --border: rgba(248, 243, 252, 0.12);
+        --rose: #f472b6;
+        --teal: #2dd4bf;
+        --amber: #fbbf24;
+        --indigo: #818cf8;
+        --shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 10%, color-mix(in srgb, var(--rose) 14%, transparent), transparent 40%),
+        radial-gradient(circle at 92% 14%, color-mix(in srgb, var(--amber) 14%, transparent), transparent 38%),
+        radial-gradient(circle at 85% 84%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 42%),
+        radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--indigo) 12%, transparent), transparent 40%);
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    .page {
+      max-width: 46rem;
+      margin: 0 auto;
+    }
+
+    .top-ribbon {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose), var(--amber), var(--teal), var(--indigo));
+      margin-bottom: 1.75rem;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto -3rem -3rem auto;
+      width: 11rem;
+      height: 11rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--rose) 18%, transparent), color-mix(in srgb, var(--amber) 18%, transparent));
+      pointer-events: none;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .portrait {
+      width: 5.25rem;
+      height: 5.25rem;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--rose), var(--amber), var(--teal));
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--rose), var(--indigo), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 36ch;
+    }
+
+    main {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--section-accent, var(--rose));
+      border-radius: 1rem;
+      padding: 1.45rem 1.65rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    section:hover {
+      transform: translateY(-2px);
+    }
+
+    section.about {
+      --section-accent: var(--rose);
+    }
+
+    section.work {
+      --section-accent: var(--amber);
+    }
+
+    section.projects {
+      --section-accent: var(--teal);
+    }
+
+    section.contact {
+      --section-accent: var(--indigo);
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.01em;
+      color: var(--section-accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: color-mix(in srgb, var(--section-accent) 28%, transparent);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: minmax(7rem, 9.5rem) 1fr;
+      gap: 0.65rem 1.25rem;
+      align-items: baseline;
+    }
+
+    dt {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--indigo);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      text-decoration-color: color-mix(in srgb, var(--rose) 55%, transparent);
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--rose);
+      text-decoration-color: var(--rose);
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 1.25rem 0.9rem 2.25rem;
+      }
+
+      header {
+        padding: 1.45rem;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      section {
+        padding: 1.25rem;
+      }
+
+      dl {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+
+      dd {
+        margin-bottom: 0.6rem;
+      }
+
+      dd:last-child {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-ribbon" aria-hidden="true"></div>
+
+    <header>
+      <div class="hero">
+        <img
+          src="photo.jpg"
+          alt="Chandana G"
+          class="portrait"
+          hidden
+          onload="this.hidden=false"
+          onerror="this.remove()"
+        >
+        <script>
+          (function () {
+            var img = document.currentScript.previousElementSibling;
+            if (img && img.complete && img.naturalWidth > 0) {
+              img.hidden = false;
+            }
+          })();
+        </script>
+        <div>
+          <h1>Chandana G</h1>
+          <p class="tagline">I am a classical dancer and singer, and I love exploring things.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <dl>
+          <dt>Name</dt>
+          <dd>Chandana G</dd>
+          <dt>City</dt>
+          <dd>Mysuru</dd>
+          <dt>Interests</dt>
+          <dd>Classical dance, singing, and exploring things</dd>
+        </dl>
+      </section>
+
+      <section class="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Work</h2>
+        <dl>
+          <dt>Institution</dt>
+          <dd>GSSSIETW</dd>
+        </dl>
+      </section>
+
+      <section class="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <dl>
+          <dt>Project</dt>
+          <dd>CivicTwin Ai</dd>
+        </dl>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <dl>
+          <dt>Email</dt>
+          <dd><a href="mailto:chandanagkoushik@gmail.com">chandanagkoushik@gmail.com</a></dd>
+        </dl>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
